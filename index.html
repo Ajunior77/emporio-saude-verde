@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Empório Saúde Verde | Grãos a granel, chás e produtos regionais em Manaus</title>
+<meta name="description" content="Empório Saúde Verde em Manaus: no Coroado, hortifrúti, grãos e farinhas a granel, chás e ervas, produtos naturais e sabores da Amazônia. Peça pelo WhatsApp ou visite a loja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#f4f8ee;--surface:#fff;--text:#1d2b1f;--muted:#51604f;--leaf:#1f5a32;--leaf-ink:#fff;--tomato:#d8432c;--sun:#f1b82d;--line:#d9e4cf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a12;--surface:#172a1c;--text:#eef5e8;--muted:#a9b9a6;--leaf:#6fcf8a;--leaf-ink:#0b2012;--tomato:#ff7a62;--line:#26402c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a12;--surface:#172a1c;--text:#eef5e8;--muted:#a9b9a6;--leaf:#6fcf8a;--leaf-ink:#0b2012;--tomato:#ff7a62;--line:#26402c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito Sans",system-ui,sans-serif;font-size:1.05rem;line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque","Nunito Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:48px 0}
+svg.ic{display:block;width:100%;height:100%}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;color:var(--leaf);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo{width:48px;height:48px;border-radius:50%;display:block}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--tomato);color:#fff;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--leaf);color:var(--leaf-ink)}
+.btn.ghost{background:transparent;border:2px solid var(--leaf);color:var(--leaf)}
+.btn:hover{filter:brightness(1.08)}
+.hero{display:grid;gap:34px;align-items:center;padding-top:22px}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:36ch;color:var(--muted);font-size:1.2rem;margin:16px 0 22px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:var(--surface);border:2px solid var(--line)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#999}
+.status.open::before{background:#1faa59}.status.closed::before{background:var(--tomato)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.crate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--leaf);padding:14px;border-radius:24px;transform:rotate(-2deg);max-width:430px;margin:0 auto;width:100%}
+.crate div{aspect-ratio:1;border-radius:18px;padding:10%}
+.c1{background:#ffd9d0}.c2{background:#fff0b8}.c3{background:#ffe2bd}.c4{background:#d5f0cb}.c5{background:#f1dcd0}.c6{background:#fdf0b0}
+@media(min-width:800px){.hero{grid-template-columns:1.15fr 1fr}}
+.granel{background:var(--sun);color:#2a2208;border-radius:24px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.granel h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 4px}
+.granel p{margin:0}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800;margin-bottom:10px}
+.lead{color:var(--muted);max-width:58ch;margin:0 0 22px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0 -20px;padding-left:20px;padding-right:20px}
+.filters button{flex:none;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.card .em{font-size:2rem;line-height:1}
+.card h3{font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem;flex:1}
+.card a{margin-top:8px;font-weight:700;color:var(--leaf);text-decoration:none}
+.card a:hover{text-decoration:underline}
+.note{margin-top:16px;color:var(--muted);font-size:.93rem}
+.amz{background:var(--leaf);color:var(--leaf-ink);border-radius:28px;padding:38px 28px}
+.amz h2{color:inherit}.amz p{max-width:58ch;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:rgba(255,255,255,.16);padding:8px 16px;border-radius:999px;font-weight:600}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:18px}
+.step{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:22px}
+.step .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#2a2208;font-weight:800;margin-bottom:10px}
+.step h3{font-size:1.15rem;margin-bottom:6px}.step p{margin:0;color:var(--muted)}
+.chips.l li{background:var(--surface);border:2px solid var(--line)}
+.quotes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.quote{margin:0;border-radius:20px;padding:24px;color:#1d2b1f}
+.quote:nth-child(1){background:#dcf3d4}.quote:nth-child(2){background:#fff1c4}.quote:nth-child(3){background:#ffe3dc}
+.quote p{margin:0 0 10px}.quote p::before{content:"“"}.quote p::after{content:"”"}
+.quote cite{font-style:normal;font-weight:700}
+.visit{display:grid;gap:20px}
+@media(min-width:800px){.visit{grid-template-columns:1fr 1fr}}
+.box{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:24px}
+.box h3{font-size:1.3rem;margin-bottom:10px}.box p{margin:6px 0}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+dt{font-weight:600}dd{margin:0;color:var(--muted)}
+.links{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.lk{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;padding:8px 12px;border:2px solid var(--line);border-radius:14px}.lk:hover{border-color:var(--leaf)}.lk svg{width:36px;height:36px;flex:none}
+.ig{display:grid;gap:22px;align-items:center}.ig img{width:100%;max-width:420px;height:auto;border-radius:20px;border:2px solid var(--line);margin:0 auto;display:block}
+@media(min-width:800px){.ig{grid-template-columns:auto 1fr}}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin-bottom:6px;display:block}
+footer{padding:28px 0 90px;color:var(--muted);font-size:.95rem;border-top:2px solid var(--line)}
+.wa-fixed{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1faa59;color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+/* Carrinho */
+.card .add{margin-top:10px;width:100%;padding:11px 14px;border-radius:999px;border:0;background:var(--leaf);color:var(--leaf-ink);font:inherit;font-weight:700;cursor:pointer}
+.card .add:hover{filter:brightness(1.08)}
+.card .ask{margin-top:6px;font-size:.92rem;text-align:center}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;border:2px solid var(--leaf);border-radius:999px;padding:3px}
+.qty button{width:38px;height:38px;border-radius:50%;border:0;background:var(--leaf);color:var(--leaf-ink);font:inherit;font-size:1.25rem;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center}
+.qty span{font-weight:800;min-width:2ch;text-align:center}
+.qty small{font-weight:600;color:var(--muted)}
+.cart-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:10px;background:var(--tomato);color:#fff;padding:14px 20px;border-radius:999px;font:inherit;font-weight:800;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5}
+.cart-fab b{background:#fff;color:var(--tomato);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 7px;font-size:.9rem}
+body.has-cart .cart-fab{display:inline-flex}
+body.has-cart .wa-fixed{display:none}
+.cart-fab.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.12)}}
+.drawer-bg{position:fixed;inset:0;background:rgba(10,20,12,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:10;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.cart-open .drawer{transform:none}
+body.cart-open .drawer-bg{opacity:1;pointer-events:auto}
+body.cart-open{overflow:hidden}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:2px solid var(--line)}
+.dh h2{font-size:1.5rem;margin:0}
+.x{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--text);font-size:1.3rem;cursor:pointer}
+.db{flex:1;overflow:auto;padding:16px 20px}
+.ci{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:2px solid var(--line)}
+.ci .th{width:56px;height:56px;border-radius:12px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:1.6rem;overflow:hidden}
+.ci .th img{width:100%;height:100%;object-fit:cover}
+.ci h3{font-size:1rem;margin:2px 0 6px;font-family:"Nunito Sans",sans-serif;font-weight:700;line-height:1.3}
+.ci input{width:100%;font:inherit;font-size:.9rem;padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--text)}
+.ci .qty{margin:0;border-width:2px;padding:2px}
+.ci .qty button{width:30px;height:30px;font-size:1.05rem}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.empty .big{font-size:3rem}
+.form{display:grid;gap:12px;margin-top:18px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+.form input,.form textarea{font:inherit;font-weight:400;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--text)}
+.form textarea{min-height:70px;resize:vertical}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font-weight:600}
+.opts label:has(input:checked){border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+.opts input{accent-color:var(--leaf)}
+.df{padding:14px 20px;border-top:2px solid var(--line);display:grid;gap:8px}
+.df .btn{width:100%;text-align:center;background:#1faa59;font-size:1.05rem;padding:15px}
+.df .btn[disabled]{opacity:.5;cursor:not-allowed}
+.df small{color:var(--muted);text-align:center}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:4px}
+.err{border-color:var(--tomato)!important}
+.card .preco{font-weight:800;color:var(--tomato);font-size:1.1rem}
+.ci .cpreco{font-weight:700;color:var(--tomato);font-size:.88rem;margin:-4px 0 6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="tomate" viewBox="0 0 100 100"><circle cx="50" cy="56" r="35" fill="#e5432d"/><ellipse cx="38" cy="42" rx="9" ry="6" fill="#fff" opacity=".28" transform="rotate(-30 38 42)"/><path d="M50 22l-9 11 9-4 9 4z" fill="#2f8f4a"/><rect x="48" y="14" width="4" height="12" rx="2" fill="#2f8f4a"/></symbol>
+  <symbol id="banana" viewBox="0 0 100 100"><path d="M18 28Q22 82 80 72Q90 70 84 62Q52 68 36 24Z" fill="#f4c430"/><path d="M18 28l8-6 10 2z" fill="#7a5a1a"/><path d="M80 72l6-2 3-6-5-2z" fill="#5b4210"/></symbol>
+  <symbol id="cenoura" viewBox="0 0 100 100"><g transform="rotate(35 50 50)"><path d="M38 30h24L50 92z" fill="#f07f1c"/><path d="M42 44h8M48 58h8M46 72h6" stroke="#c4600d" stroke-width="3" stroke-linecap="round"/><ellipse cx="42" cy="22" rx="6" ry="14" fill="#3f9b4a"/><ellipse cx="50" cy="18" rx="6" ry="16" fill="#2f8a3c"/><ellipse cx="58" cy="22" rx="6" ry="14" fill="#4fae58"/></g></symbol>
+  <symbol id="verduras" viewBox="0 0 100 100"><g transform="translate(50 54)"><ellipse rx="34" ry="30" fill="#2f8a3c"/><ellipse cx="-14" cy="-4" rx="18" ry="24" fill="#4caf50" transform="rotate(-25)"/><ellipse cx="14" cy="-4" rx="18" ry="24" fill="#66bb6a" transform="rotate(25)"/><ellipse cy="2" rx="14" ry="26" fill="#8bd48f"/></g></symbol>
+  <symbol id="feijao" viewBox="0 0 100 100"><g fill="#8b3a2b"><ellipse cx="34" cy="38" rx="16" ry="10" transform="rotate(-30 34 38)"/><ellipse cx="66" cy="36" rx="16" ry="10" transform="rotate(25 66 36)"/><ellipse cx="50" cy="62" rx="16" ry="10" transform="rotate(-8 50 62)"/></g><ellipse cx="72" cy="70" rx="12" ry="8" fill="#6d2b20" transform="rotate(30 72 70)"/><ellipse cx="24" cy="68" rx="11" ry="7" fill="#6d2b20" transform="rotate(-20 24 68)"/></symbol>
+  <symbol id="milho" viewBox="0 0 100 100"><path d="M50 40Q20 50 22 90Q40 80 50 60Z" fill="#4caf50"/><path d="M50 40Q80 50 78 90Q60 80 50 60Z" fill="#2f8a3c"/><ellipse cx="50" cy="42" rx="17" ry="32" fill="#f6c744"/><g stroke="#d9a21c" stroke-width="2"><path d="M40 18v48M50 12v60M60 18v48M36 30h28M34 42h32M36 54h28"/></g></symbol>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#fa7e1e"/><stop offset=".7" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs>
+  <symbol id="i-waze" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#33ccff"/><path d="M20 8c-6.600 0-12 4.600-12 10.400 0 2.200.800 4.200 2.100 5.900-.300 1.700-1.100 3-2.300 4 2.200.100 4-.500 5.400-1.600 2.200 1.100 4.700 1.700 7.400 1.700 6.600 0 12-4.600 12-10.400C32 12.600 26.600 8 20 8z" fill="#fff"/><circle cx="15.500" cy="17.500" r="1.700" fill="#2b3a4a"/><circle cx="24.500" cy="17.500" r="1.700" fill="#2b3a4a"/><path d="M15.500 21.500c1.200 2.200 7.800 2.200 9 0" stroke="#2b3a4a" stroke-width="1.600" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-gmaps" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff" stroke="#d9e4cf" stroke-width="2"/><path d="M20 7a9 9 0 0 0-9 9c0 6.500 9 17 9 17s9-10.500 9-17a9 9 0 0 0-9-9z" fill="#ea4335"/><circle cx="20" cy="16" r="3.600" fill="#fff"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#25d366"/><path d="M20 8.500a11.500 11.500 0 0 0-9.900 17.300L8.500 31.500l5.900-1.500A11.500 11.500 0 1 0 20 8.500z" fill="#fff"/><g transform="translate(11.600 11.600) scale(.7)" fill="#25d366"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1L6.600 10.800z"/></g></symbol>
+  <symbol id="i-ig" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="url(#igg)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.200"/><circle cx="20" cy="20" r="4.600" fill="none" stroke="#fff" stroke-width="2.200"/><circle cx="26" cy="14" r="1.300" fill="#fff"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1f5a32"/><g transform="translate(11 11) scale(.75)" fill="#fff"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1L6.600 10.800z"/></g></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio"><img class="logo" src="img/logo.webp" alt="Logo do Empório Saúde Verde" width="48" height="48"><span data-fill="nome">Empório Saúde Verde</span></a>
+    <a class="btn alt" data-wa href="#">WhatsApp</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <div class="status" id="status">Horário de funcionamento abaixo</div>
+        <h1>Natural, a granel e do jeito que você precisa.</h1>
+        <p>Hortifrúti, grãos, chás, ervas, produtos naturais, linha fitness e sabores da Amazônia, tudo em um só lugar.</p>
+        <div class="cta-row">
+          <a class="btn" data-wa href="#">Fazer meu pedido</a>
+          <a class="btn ghost" data-ig href="#">Instagram</a>
+        </div>
+      </div>
+      <div class="crate" aria-hidden="true">
+        <div class="c1"><svg class="ic" viewBox="0 0 100 100"><use href="#tomate"/></svg></div>
+        <div class="c6"><svg class="ic" viewBox="0 0 100 100"><use href="#milho"/></svg></div>
+        <div class="c4"><svg class="ic" viewBox="0 0 100 100"><use href="#verduras"/></svg></div>
+        <div class="c2"><svg class="ic" viewBox="0 0 100 100"><use href="#banana"/></svg></div>
+        <div class="c5"><svg class="ic" viewBox="0 0 100 100"><use href="#feijao"/></svg></div>
+        <div class="c3"><svg class="ic" viewBox="0 0 100 100"><use href="#cenoura"/></svg></div>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <div class="granel">
+        <div><h2>Compre a granel</h2><p>Leve só a quantidade que precisa: grãos, farinhas e produtos naturais por peso.</p></div>
+        <button class="btn alt" type="button" data-go="Grãos e granel">Ver produtos a granel</button>
+      </div>
+    </section>
+
+    <section id="produtos">
+      <h2>Nossos produtos</h2>
+      <p class="lead">Escolha uma categoria. Para saber o que chegou hoje e a disponibilidade, é só chamar no WhatsApp.</p>
+      <div class="filters" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <div class="cards" id="catalogo"></div>
+      <p class="note">Chás e suplementos naturais não substituem orientação de médico ou nutricionista. Em caso de dúvida, consulte um profissional de saúde. Para restrições alimentares, como glúten ou açúcar, confira sempre o rótulo.</p>
+    </section>
+
+    <section>
+      <div class="amz">
+        <h2>Sabores da Amazônia</h2>
+        <p>Produtos regionais para levar o sabor do Amazonas para a sua mesa, ou de presente para quem não é daqui.</p>
+        <ul class="chips"><li>Camarão</li><li>Mel regional</li><li>Guaraná em pó</li><li>Farinhas regionais</li><li>Produtos regionais</li></ul>
+        <p style="margin-top:18px"><button class="btn" type="button" data-go="Sabores da Amazônia">Ver produtos regionais</button></p>
+      </div>
+    </section>
+
+    <section id="instagram">
+      <h2>Do nosso Instagram</h2>
+      <div class="ig">
+        <img src="img/instagram-curcuma.webp" alt="Post do Instagram da loja sobre cúrcuma, com a logo do Empório Saúde Verde" width="640" height="794" loading="lazy">
+        <div>
+          <p class="lead">Dicas e novidades sobre produtos naturais, direto no perfil da loja.</p>
+          <a class="btn" data-ig href="#">Seguir @emporio.saudeverde</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="entrega">
+      <h2>Como pedir</h2>
+      <p class="lead">Monte seu pedido no site, envie pelo WhatsApp e combine a retirada na loja ou a entrega por aplicativo (Uber ou 99).</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Monte seu pedido</h3><p>Adicione os produtos aqui no site ou mande no WhatsApp o que procura.</p></div>
+        <div class="step"><span class="n">2</span><h3>Confirme</h3><p>Respondemos com disponibilidade, valor e prazo.</p></div>
+        <div class="step"><span class="n">3</span><h3>Receba ou retire</h3><p>A entrega sai por Uber ou 99, ou você retira aqui na loja.</p></div>
+      </div>
+      <ul class="chips l" id="info-entrega"></ul>
+    </section>
+
+    <section id="visite">
+      <h2>Venha nos visitar</h2>
+      <p class="lead">Estamos de portas abertas. Se preferir, peça pelo WhatsApp ou acompanhe as novidades no Instagram.</p>
+      <div class="visit">
+        <div class="box">
+          <h3>Onde estamos</h3>
+          <p data-fill="endereco"></p>
+          <ul class="links">
+            <li><a class="lk" data-waze href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-waze"/></svg><span>Abrir no Waze</span></a></li>
+            <li><a class="lk" data-gmap href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-gmaps"/></svg><span>Abrir no Google Maps</span></a></li>
+            <li><a class="lk" data-wa href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp <span data-fill="telefone"></span></span></a></li>
+            <li><a class="lk" data-tel href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-tel"/></svg><span>Ligar para a loja</span></a></li>
+            <li><a class="lk" data-ig href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-ig"/></svg><span>@emporio.saudeverde</span></a></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Horário de funcionamento</h3>
+          <dl>
+            <dt>Segunda</dt><dd>Fechado</dd>
+            <dt>Terça a sexta</dt><dd>8h às 12h e 15h às 19h</dd>
+            <dt>Sábado</dt><dd>8h às 18h</dd>
+            <dt>Domingo</dt><dd>8h às 12h</dd>
+            <dt>Feriados</dt><dd>8h às 12h</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-fill="nome"></span> · Manaus, AM · <a data-wa href="#">WhatsApp</a> · <a data-ig href="#">Instagram</a>
+  </footer>
+</div>
+<a class="wa-fixed" data-wa href="#">WhatsApp</a>
+<button class="cart-fab" id="cartFab" type="button" aria-controls="cart">🛒 Ver meu pedido <b id="cartCount">0</b></button>
+
+<div class="drawer-bg" id="cartBg"></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="dh"><h2 id="cartTitle">Meu pedido</h2><button class="x" id="cartClose" type="button" aria-label="Fechar">✕</button></div>
+  <div class="db">
+    <div id="cartItems"></div>
+    <form class="form" id="cartForm" novalidate>
+      <label>Seu nome<input id="fNome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      <div>
+        <div style="font-weight:700;font-size:.95rem;margin-bottom:4px">Como quer receber?</div>
+        <div class="opts">
+          <label><input type="radio" name="receber" value="Retirada na loja" checked> Retirar na loja</label>
+          <label><input type="radio" name="receber" value="Entrega por aplicativo (Uber ou 99)"> Entrega por app</label>
+        </div>
+      </div>
+      <label id="endBox" hidden>Endereço de entrega<input id="fEnd" autocomplete="street-address" placeholder="Rua, número, bairro e referência"></label>
+      <label>Observação <span style="font-weight:400;color:var(--muted)">(opcional)</span><textarea id="fObs" placeholder="Ex.: troco para R$ 50, horário preferido..."></textarea></label>
+    </form>
+  </div>
+  <div class="df">
+    <button class="btn" id="cartSend" type="button">Enviar pedido no WhatsApp</button>
+    <small>Você confirma valor, disponibilidade e pagamento direto com a loja.</small>
+    <button class="linkbtn" id="cartClear" type="button">Esvaziar pedido</button>
+  </div>
+</aside>
+
+<script src="config.js"></script>
+<script>
+/* Fotos dos produtos (f1 a f10), usadas no catálogo abaixo */
+const FOTOS = {"f1": "img/produto-f1.webp", "f2": "img/produto-f2.webp", "f3": "img/produto-f3.webp", "f4": "img/produto-f4.webp", "f5": "img/produto-f5.webp", "f6": "img/produto-f6.webp", "f7": "img/produto-f7.webp", "f8": "img/produto-f8.webp", "f9": "img/produto-f9.webp", "f10": "img/produto-f10.webp", "f11": "img/produto-f11.webp", "f12": "img/produto-f12.webp", "f13": "img/produto-f13.webp"};
+</script>
+<script>
+/* EDITE AQUI: dados da loja */
+const LOJA = {
+  nome: "Empório Saúde Verde",
+  whatsapp: "559281071877", // código do país + DDD + número, só dígitos
+  telefone: "(92) 8107-1877",
+  instagram: "emporio.saudeverde",
+  endereco: "Rua Marquesa de Santos, 450, Coroado, Manaus - AM, 69080-000",
+  waze: "https://waze.com/ul?ll=-3.093411,-59.982948&navigate=yes",
+  google: "https://www.google.com/maps/search/?api=1&query=-3.093411,-59.982948"
+};
+/* Horários por dia da semana (0 = domingo). Feriados não entram no cálculo do "aberto agora" */
+const HORARIOS = {0:[[8,12]],1:[],2:[[8,12],[15,19]],3:[[8,12],[15,19]],4:[[8,12],[15,19]],5:[[8,12],[15,19]],6:[[8,18]]};
+
+/* Configuração do banco (config.js). Com o banco ligado, os produtos vêm do painel em /painel */
+const CFG = window.EMPORIO_CONFIG || {};
+/* Categorias e produtos. Esta lista é a reserva: só aparece se o banco não estiver configurado ou fora do ar */
+const CATS = CFG.categorias || ["Hortifrúti","Grãos e granel","Chás e ervas","Naturais e suplementos","Fitness e zero açúcar","Sabores da Amazônia","Bebidas"];
+const EMOJI = {"Hortifrúti":"🥬","Grãos e granel":"🌾","Chás e ervas":"🍵","Naturais e suplementos":"🌿","Sabores da Amazônia":"🦐","Bebidas":"🥤","Fitness e zero açúcar":"💪"};
+const PRODUTOS = [
+  ["Frutas frescas","Frutas da estação e regionais, escolhidas no ponto.",["Hortifrúti"]],
+  ["Verduras","Folhas frescas para saladas e refogados.",["Hortifrúti"]],
+  ["Legumes","Tomate, cenoura e outros para o dia a dia.",["Hortifrúti"]],
+  ["Feijão","A granel: leve a quantidade que precisar.",["Grãos e granel"]],
+  ["Grãos em geral","Vários tipos de grãos vendidos por peso.",["Grãos e granel"]],
+  ["Farinhas","Diversas farinhas a granel.",["Grãos e granel","Sabores da Amazônia"]],
+  ["Produtos naturais a granel","Pergunte o que temos em potes hoje.",["Grãos e granel","Naturais e suplementos"]],
+  ["Chá de hibisco","Tradicional em infusões, quente ou gelado.",["Chás e ervas"]],
+  ["Ervas naturais","Ervas para chás e infusões.",["Chás e ervas"]],
+  ["Misturas de chás","Blends de ervas para preparar em casa.",["Chás e ervas"]],
+  ["Guaraná em pó","Clássico da Amazônia, para sucos e vitaminas.",["Naturais e suplementos","Sabores da Amazônia"]],
+  ["Granola","Para café da manhã, iogurte e frutas.",["Naturais e suplementos"]],
+  ["Suplementos naturais","Consulte as opções disponíveis.",["Naturais e suplementos"]],
+  ["Xaropes naturais","Diversas opções. Pergunte quais temos.",["Naturais e suplementos"]],
+  ["Biscoito de arroz","Opção leve para lanches.",["Fitness e zero açúcar"]],
+  ["Pão de forma sem glúten","Para quem busca opção sem glúten.",["Fitness e zero açúcar"]],
+  ["Pasta de amendoim sem açúcar","Para pães, frutas e receitas.",["Fitness e zero açúcar"]],
+  ["Adoçante líquido com sucralose","Para adoçar bebidas e receitas.",["Fitness e zero açúcar"]],
+  ["Ketchup baixo em calorias","Versão com menos calorias.",["Fitness e zero açúcar"]],
+  ["Maionese baixa em calorias","Versão com menos calorias.",["Fitness e zero açúcar"]],
+  ["Pão de mel zero açúcar","Doce sem adição de açúcar.",["Fitness e zero açúcar"]],
+  ["Brownie zero açúcar","Doce sem adição de açúcar.",["Fitness e zero açúcar"]],
+  ["Camarão","Consulte o tipo e a disponibilidade.",["Sabores da Amazônia"]],
+  ["Produtos regionais","Itens do Amazonas para levar ou presentear.",["Sabores da Amazônia"]],
+  ["Bebidas","Bebidas naturais e regionais. Pergunte o que temos.",["Bebidas"]],
+  ["Mel de abelha de Lábrea (AM) e Extrato de própolis verde", "Mel regional do município de Lábrea e extrato de própolis verde sem álcool.", ["Sabores da Amazônia", "Naturais e suplementos"], "f1"],
+  ["Colágeno Premium e Biotina B7", "Suplementos alimentares em cápsulas.", ["Naturais e suplementos"], "f2"],
+  ["Colágeno Premium e Cúrcuma", "Suplementos alimentares em cápsulas.", ["Naturais e suplementos"], "f3"],
+  ["Ômega 3 e Coenzima Q10", "Suplementos alimentares em cápsulas.", ["Naturais e suplementos"], "f4"],
+  ["Coenzima Q10, Cranberry e Biotina B7", "Suplementos alimentares em cápsulas.", ["Naturais e suplementos"], "f5"],
+  ["Própolis verde, Colágeno com vitamina C e Cúrcuma", "Opções em extrato líquido e em cápsulas.", ["Naturais e suplementos"], "f6"],
+  ["Picolinato de cromo", "Suplemento alimentar em cápsulas.", ["Naturais e suplementos"], "f7"],
+  ["Cúrcuma em cápsulas", "Pote com 50 cápsulas.", ["Naturais e suplementos"], "f8"],
+  ["Ginkgo biloba em cápsulas", "Produto natural em cápsulas.", ["Naturais e suplementos"], "f9"],
+  ["Emagress (cavalinha, hibisco e sene)", "Mistura de ervas para chá.", ["Chás e ervas"], "f10"],
+  ["Chá Seca Barriga com Nozes da Índia", "Mistura de ervas para chá, pacote de 120 g.", ["Chás e ervas"], "f11"],
+  ["Colágeno Premium", "Suplemento alimentar em cápsulas (120 cápsulas).", ["Naturais e suplementos"], "f12"],
+  ["Bebida natural", "Pergunte pelos sabores do dia.", ["Bebidas"], "f13"]
+];
+const ENTREGA = ["Entrega por aplicativo (Uber ou 99)","Frete combinado pelo WhatsApp","Perecíveis: confirme a disponibilidade","Retirada na loja"]; /* A loja não tem entregador próprio */
+/* Formato único dos produtos, venham do banco ou da lista reserva */
+const RESERVA = PRODUTOS.map(a => ({nome: a[0], desc: a[1], cats: a[2], foto: a[3] ? FOTOS[a[3]] : null, preco: null, unidade: null, destaque: !!a[3]}));
+let LISTA = [];
+const brl = n => Number(n).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const precoTxt = p => p.preco != null ? brl(p.preco) + (p.unidade ? " / " + p.unidade : "") : "";
+
+document.querySelectorAll("[data-fill]").forEach(e => { e.textContent = LOJA[e.dataset.fill]; });
+function ext(sel, url){ document.querySelectorAll(sel).forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; }); }
+const wa = t => "https://wa.me/" + LOJA.whatsapp + "?text=" + encodeURIComponent(t);
+ext("[data-wa]", wa("Olá! Vim pelo site e gostaria de fazer um pedido."));
+ext("[data-ig]", "https://www.instagram.com/" + LOJA.instagram + "/");
+ext("[data-waze]", LOJA.waze); ext("[data-gmap]", LOJA.google);
+document.querySelectorAll("[data-tel]").forEach(a => { a.href = "tel:+" + LOJA.whatsapp; });
+
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+
+/* Catálogo com filtros */
+const fbox = document.getElementById("filtros"), cbox = document.getElementById("catalogo");
+let atual = "Todos";
+function mostrar(){
+  cbox.replaceChildren();
+  const lista = LISTA.filter(p => atual === "Todos" || p.cats.includes(atual));
+  if (!lista.length) cbox.appendChild(el("p","lead","Nenhum produto nesta categoria no momento. Chame no WhatsApp que a gente te ajuda!"));
+  lista.forEach(({nome, desc, cats, foto, ...p}) => {
+    const c = el("article","card"); if(foto){ const im = el("img"); im.src = foto; im.alt = nome; im.loading = "lazy"; c.appendChild(im); } else c.appendChild(el("span","em",EMOJI[cats[0]] || "🌿")); c.appendChild(el("h3","",nome)); c.appendChild(el("p","",desc));
+    const pr = precoTxt(p); if (pr) c.appendChild(el("span","preco",pr));
+    c.appendChild(controle(nome));
+    const a = el("a","ask","Tirar dúvida no WhatsApp"); a.href = wa("Olá! Vim pelo site e queria saber sobre: " + nome); a.target = "_blank"; a.rel = "noopener"; c.appendChild(a);
+    cbox.appendChild(c);
+  });
+  fbox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.textContent === atual)));
+}
+["Todos", ...CATS].forEach(n => { const b = el("button","",n); b.type = "button"; b.onclick = () => { atual = n; mostrar(); }; fbox.appendChild(b); });
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { atual = b.dataset.go; mostrar(); document.getElementById("produtos").scrollIntoView(); });
+
+ENTREGA.forEach(t => document.getElementById("info-entrega").appendChild(el("li","",t)));
+
+/* ===== Carrinho: monta o pedido e envia pronto no WhatsApp ===== */
+const $ = id => document.getElementById(id);
+const GRANEL = ["Hortifrúti","Grãos e granel"]; /* nessas categorias o cliente informa peso ou quantidade no detalhe */
+let carrinho = [];
+try { carrinho = JSON.parse(localStorage.getItem("esv-carrinho")) || []; } catch(e) {}
+const salvar = () => { try { localStorage.setItem("esv-carrinho", JSON.stringify(carrinho)); } catch(e) {} };
+const achar = nome => carrinho.find(i => i.nome === nome);
+const produto = nome => LISTA.find(p => p.nome === nome);
+
+function mudar(nome, delta){
+  const it = achar(nome);
+  if (it) { it.qtd += delta; if (it.qtd <= 0) carrinho = carrinho.filter(i => i !== it); }
+  else if (delta > 0) carrinho.push({nome, qtd: 1, obs: ""});
+  salvar(); atualizar();
+  if (delta > 0) { const f = $("cartFab"); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); }
+}
+function stepper(nome, qtd){
+  const q = el("div","qty");
+  const m = el("button","","−"); m.type = "button"; m.setAttribute("aria-label","Diminuir " + nome); m.onclick = () => mudar(nome, -1);
+  const p = el("button","","+"); p.type = "button"; p.setAttribute("aria-label","Aumentar " + nome); p.onclick = () => mudar(nome, 1);
+  const n = el("span","",String(qtd)); n.setAttribute("aria-live","polite");
+  q.append(m, n, p); return q;
+}
+function controle(nome){
+  const box = el("div"); box.dataset.ctrl = nome; desenharControle(box); return box;
+}
+function desenharControle(box){
+  const nome = box.dataset.ctrl, it = achar(nome);
+  box.replaceChildren();
+  if (it) box.appendChild(stepper(nome, it.qtd));
+  else { const b = el("button","add","+ Adicionar ao pedido"); b.type = "button"; b.onclick = () => mudar(nome, 1); box.appendChild(b); }
+}
+function atualizar(){
+  const total = carrinho.reduce((s, i) => s + i.qtd, 0);
+  $("cartCount").textContent = total;
+  document.body.classList.toggle("has-cart", total > 0);
+  document.querySelectorAll("[data-ctrl]").forEach(desenharControle);
+  desenharCarrinho();
+}
+function desenharCarrinho(){
+  const box = $("cartItems"); box.replaceChildren();
+  $("cartForm").hidden = !carrinho.length;
+  $("cartSend").disabled = !carrinho.length; $("cartClear").hidden = !carrinho.length;
+  if (!carrinho.length) {
+    const e = el("div","empty"); e.append(el("div","big","🛒"), el("p","","Seu pedido está vazio. Escolha os produtos e toque em “Adicionar ao pedido”."));
+    const b = el("button","btn alt","Ver produtos"); b.type = "button"; b.onclick = () => { fechar(); $("produtos").scrollIntoView(); }; e.appendChild(b);
+    box.appendChild(e); return;
+  }
+  carrinho.forEach(it => {
+    const p = produto(it.nome); if (!p) return;
+    const row = el("div","ci"), th = el("div","th");
+    if (p.foto) { const im = el("img"); im.src = p.foto; im.alt = ""; th.appendChild(im); } else th.textContent = EMOJI[p.cats[0]] || "🌿";
+    const mid = el("div"); mid.appendChild(el("h3","",it.nome));
+    const pr = precoTxt(p); if (pr) mid.appendChild(el("div","cpreco",pr));
+    const inp = el("input"); inp.value = it.obs; inp.maxLength = 80;
+    inp.placeholder = p.cats.some(c => GRANEL.includes(c)) ? "Quanto? Ex.: 500 g, 1 kg" : "Detalhe (opcional)";
+    inp.setAttribute("aria-label","Detalhe de " + it.nome);
+    inp.oninput = () => { it.obs = inp.value; salvar(); };
+    mid.appendChild(inp);
+    row.append(th, mid, stepper(it.nome, it.qtd));
+    box.appendChild(row);
+  });
+}
+function abrir(){ document.body.classList.add("cart-open"); $("cart").setAttribute("aria-hidden","false"); desenharCarrinho(); setTimeout(() => $("cartClose").focus(), 50); }
+function fechar(){ document.body.classList.remove("cart-open"); $("cart").setAttribute("aria-hidden","true"); $("cartFab").focus({preventScroll:true}); }
+$("cartFab").onclick = abrir; $("cartClose").onclick = fechar; $("cartBg").onclick = fechar;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("cart-open")) fechar(); });
+document.querySelectorAll('input[name="receber"]').forEach(r => r.onchange = () => { $("endBox").hidden = !r.value.startsWith("Entrega") || !r.checked; });
+["fNome","fEnd"].forEach(id => $(id).addEventListener("input", e => e.target.classList.remove("err")));
+$("cartClear").onclick = () => { carrinho = []; salvar(); atualizar(); };
+try { const d = JSON.parse(localStorage.getItem("esv-dados")) || {}; $("fNome").value = d.nome || ""; $("fEnd").value = d.end || ""; } catch(e) {}
+$("cartSend").onclick = () => {
+  const nome = $("fNome").value.trim(), receber = document.querySelector('input[name="receber"]:checked').value, end = $("fEnd").value.trim(), obs = $("fObs").value.trim();
+  const entrega = receber.startsWith("Entrega");
+  $("fNome").classList.toggle("err", !nome); $("fEnd").classList.toggle("err", entrega && !end);
+  if (!nome) { $("fNome").focus(); return; }
+  if (entrega && !end) { $("fEnd").focus(); return; }
+  try { localStorage.setItem("esv-dados", JSON.stringify({nome, end})); } catch(e) {}
+  const linhas = carrinho.map(i => { const p = produto(i.nome) || {}, pr = precoTxt(p); return "• " + i.qtd + "x " + i.nome + (i.obs.trim() ? " (" + i.obs.trim() + ")" : "") + (pr ? " - " + pr : ""); });
+  const msg = ["Olá! Vim pelo site e quero fazer este pedido:", "", ...linhas, "",
+    "Nome: " + nome, "Receber: " + receber, ...(entrega ? ["Endereço: " + end] : []), ...(obs ? ["Obs.: " + obs] : []),
+    "", "Aguardo o valor e a disponibilidade. Obrigado!"].join("\n");
+  window.open(wa(msg), "_blank", "noopener");
+};
+/* Carrega os produtos: do banco (painel) ou, se não der, da lista reserva */
+function iniciar(lista){
+  LISTA = lista.slice().sort((a, b) => (b.destaque - a.destaque) || (!!b.foto - !!a.foto) || a.nome.localeCompare(b.nome, "pt-BR"));
+  carrinho = carrinho.filter(i => LISTA.some(p => p.nome === i.nome));
+  salvar(); mostrar(); atualizar();
+}
+async function carregarProdutos(){
+  if (!CFG.supabaseUrl || !CFG.supabaseKey) return iniciar(RESERVA);
+  cbox.replaceChildren(el("p","lead","Carregando produtos..."));
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(CFG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/produtos?select=nome,descricao,categorias,foto_url,preco,unidade,destaque,ordem&ativo=eq.true&order=ordem.asc", { headers: { apikey: CFG.supabaseKey }, signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const dados = await r.json();
+    if (!Array.isArray(dados) || !dados.length) throw new Error("vazio");
+    iniciar(dados.map(d => ({nome: d.nome, desc: d.descricao || "", cats: d.categorias || [], foto: d.foto_url, preco: d.preco, unidade: d.unidade, destaque: d.destaque})));
+  } catch (e) { console.warn("Produtos do banco indisponíveis, usando a lista do site:", e.message); iniciar(RESERVA); }
+}
+carregarProdutos();
+
+/* Aberto agora (horário de Manaus) */
+try {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Manaus",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);
+  const h = (+p.hour % 24) + (+p.minute)/60;
+  const aberto = HORARIOS[dia].some(([a,b]) => h >= a && h < b);
+  const s = document.getElementById("status");
+  s.textContent = aberto ? "Aberto agora" : "Fechado agora";
+  s.classList.add(aberto ? "open" : "closed");
+} catch(e) {}
+</script>
+</body>
+</html>
